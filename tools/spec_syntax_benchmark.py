@@ -55,6 +55,12 @@ CHECKLIST = [
         ],
     },
     {
+        "name": "grammar summary uses canonical working-set field names",
+        "patterns": [
+            ("appendix/grammar-summary.mdx", r"':task' STRING|:task"),
+        ],
+    },
+    {
         "name": "placeholder syntax promoted into canonical RFC",
         "patterns": [
             ("MRS-Specification-RFC.mdx", r"\(placeholder\b"),
@@ -155,6 +161,25 @@ CONTRADICTIONS = [
         "if_all": [
             ("appendix/quick-reference.mdx", r"`:task-context`"),
             ("working-set-envelope.mdx", r"\| `:task` \| string \| Natural language task description \|"),
+        ],
+    },
+    {
+        "name": "grammar summary uses :task-context while canonical docs use :task",
+        "if_all": [
+            ("appendix/grammar-summary.mdx", r"task-context"),
+            ("working-set-envelope.mdx", r"\| `:task` \| string \| Natural language task description \|"),
+        ],
+    },
+    {
+        "name": "RFC still mentions unsupported derived field :sec-start",
+        "if_all": [
+            ("MRS-Specification-RFC.mdx", r":sec-start"),
+        ],
+    },
+    {
+        "name": "glossary still mentions unsupported derived field :sec-start",
+        "if_all": [
+            ("appendix/glossary.mdx", r":sec-start"),
         ],
     },
 ]
