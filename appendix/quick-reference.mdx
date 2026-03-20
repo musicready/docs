@@ -88,7 +88,7 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `dynamics-profile` | Dynamics trajectory | Dynamic shaping |
 | `thematic-references` | Themes and motifs | Thematic development |
 
-## Working Set Scope Fields
+## Working Set Fields
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -97,6 +97,8 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `:voices` | No | List of voice IDs (default: all) |
 | `:display-hint` | No | Human-readable measure numbers |
 | `:source-hash` | Yes | SHA-256 hash of source state (conflict detection) |
+| `:bundle` | No | Lane bundle granting permissions |
+| `:allowed-ops` | No | Explicit list of permitted operation types |
 | `:task` | No | Human-readable task description |
 | `:constraints` | No | Validation rules for agent output |
 
