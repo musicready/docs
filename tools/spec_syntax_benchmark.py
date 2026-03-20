@@ -48,6 +48,13 @@ CHECKLIST = [
         ],
     },
     {
+        "name": "quick reference covers working-set permission fields",
+        "patterns": [
+            ("appendix/quick-reference.mdx", r"`:bundle`"),
+            ("appendix/quick-reference.mdx", r"`:allowed-ops`"),
+        ],
+    },
+    {
         "name": "placeholder syntax promoted into canonical RFC",
         "patterns": [
             ("MRS-Specification-RFC.mdx", r"\(placeholder\b"),
