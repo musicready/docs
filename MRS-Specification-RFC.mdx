@@ -1537,6 +1537,24 @@ NOT permitted:
 
 Implementations MUST treat rationals as exact; no floating-point approximation.
 
+### 11.5 Voices and Layers
+
+Voices are independent melodic or rhythmic streams within an instrument. Single-staff instruments commonly use `v1` through `v4`. Keyboard instruments may use `:rh` and `:lh`, each containing one or more voices.
+
+Layers represent same-time sub-structure within a voice when notation needs overlapping content without inventing a new semantic voice.
+
+```clojure
+(v1
+  (layer 1
+    (: 0 C4.q :id #uuid "...")
+    (: 1 D4.q :id #uuid "..."))
+  (layer 2
+    (: 0 E4.q :id #uuid "...")
+    (: 1 F4.q :id #uuid "...")))
+```
+
+Layers do not replace voices; they refine notation inside a voice.
+
 ---
 
 ## 12. Orchestrator Contract
@@ -1590,6 +1608,10 @@ Common workflows grant multiple related lanes:
 (define-bundle full-compose
   :lanes [structure temporal harmonyPlan notes expression technique]
   :description "Full compositional control")
+
+(define-bundle lyrics-pass
+  :lanes [lyrics]
+  :description "Lyric writing and alignment")
 ```
 
 ### 12.4 Conflict Detection
@@ -1686,7 +1708,7 @@ Operations are validated in stages before application.
   :status rejected
   :stage permissions
   :errors
-    ((error :op 3 :code PERM-001 
+    ((error :op 3 :code PERM-002 
             :message "Operation modifies 'structure' lane, not granted"
             :detail (:op-type create-measure :granted-lanes [notes expression]))))
 ```
@@ -1714,10 +1736,10 @@ The orchestrator MAY apply valid operations and reject invalid ones, or reject t
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| STRUCT-001 | ERROR | Duplicate UUIDs |
-| STRUCT-002 | ERROR | Invalid measure numbers |
+| STRUCT-001 | ERROR | Would create duplicate UUID |
+| STRUCT-002 | ERROR | Invalid measure number |
 | STRUCT-003 | ERROR | Beat position out of bounds |
-| STRUCT-004 | ERROR | Reference to non-existent UUID |
+| STRUCT-004 | ERROR | Duration overflow (exceeds measure) |
 | STRUCT-005 | WARNING | Gap in measure numbering |
 
 #### Musical Rules
@@ -1734,9 +1756,9 @@ The orchestrator MAY apply valid operations and reject invalid ones, or reject t
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| PERM-001 | ERROR | Operation outside granted lanes |
-| PERM-002 | ERROR | Operation outside granted scope |
-| PERM-003 | ERROR | Operation type not allowed |
+| PERM-001 | ERROR | Operation type not allowed |
+| PERM-002 | ERROR | Lane not granted |
+| PERM-003 | ERROR | Outside granted scope |
 | PERM-004 | ERROR | Modifying locked lane |
 
 ---
