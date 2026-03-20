@@ -28,6 +28,13 @@ CHECKLIST = [
         ],
     },
     {
+        "name": "lyrics-pass lane bundle represented in agent operations guide",
+        "patterns": [
+            ("agentic-operations.mdx", r"lyrics-pass"),
+            ("agentic-operations.mdx", r"Lyric writing and alignment|Write lyrics"),
+        ],
+    },
+    {
         "name": "constraint rules promoted into canonical RFC",
         "patterns": [
             ("MRS-Specification-RFC.mdx", r"CONST-001"),
