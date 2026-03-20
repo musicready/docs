@@ -70,34 +70,35 @@
   {
     "id": "source_provenance",
     "category": "evidence_fusion",
-    "description": "The model should explicitly represent where a musical claim came from.",
+    "description": "The model should explicitly represent where a musical claim came from with first-class provenance fields, not only generic extensions.",
     "patterns": [
-      ["MRS-Specification-RFC.mdx", "provenance|source"]
+      ["MRS-Specification-RFC.mdx", ":provenance"],
+      ["MRS-Specification-RFC.mdx", "source"]
     ]
   },
   {
     "id": "confidence_scores",
     "category": "evidence_fusion",
-    "description": "The model should explicitly represent confidence for inferred musical claims.",
+    "description": "The model should explicitly represent confidence for inferred musical claims with first-class confidence fields.",
     "patterns": [
-      ["MRS-Specification-RFC.mdx", "confidence"]
+      ["MRS-Specification-RFC.mdx", ":confidence"]
     ]
   },
   {
     "id": "multi_source_conflicts_or_hypotheses",
     "category": "evidence_fusion",
-    "description": "The model should explicitly represent conflicting evidence or alternate hypotheses.",
+    "description": "The model should explicitly represent conflicting evidence or alternate hypotheses for the same song facts.",
     "patterns": [
       ["MRS-Specification-RFC.mdx", "conflict|hypoth"],
-      ["MRS-Specification-RFC.mdx", "alternatives|variant|ossia"]
+      ["MRS-Specification-RFC.mdx", ":alternatives|:hypotheses|:variants"]
     ]
   },
   {
     "id": "performed_vs_canonical_divergence",
     "category": "evidence_fusion",
-    "description": "The docs should explicitly explain how canonical notation differs from performed/audio reality when they diverge.",
+    "description": "The docs should explicitly explain how canonical notation differs from performed or audio reality when they diverge, such as an extra performed repeat.",
     "patterns": [
-      ["MRS-Specification-RFC.mdx", "performed|performance reality|audio"],
+      ["MRS-Specification-RFC.mdx", "performed repeat|performance reality|audio"],
       ["MRS-Specification-RFC.mdx", "canonical"]
     ]
   }
