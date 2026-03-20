@@ -655,7 +655,7 @@ A placeholder marks a region as intentionally incomplete. Common `:intent` value
 
 #### Song and Chart Conveniences
 
-For chart-oriented song views, MRS-S MAY represent capo metadata and explicit chord-over-lyric attachment.
+For chart-oriented song views, MRS-S MAY represent capo metadata, explicit song-form regions, lyric extension, and chord-over-lyric attachment.
 
 ```clojure
 (meta
@@ -663,21 +663,31 @@ For chart-oriented song views, MRS-S MAY represent capo metadata and explicit ch
   :key G
   :capo 2)
 
+(song-form
+  (section :type verse :measures #uuid "..." #uuid "...")
+  (section :type chorus :measures #uuid "..." #uuid "...")
+  (section :type tag :measures #uuid "..." #uuid "..."))
+
 (harmony-plan
   (region :measures #uuid "..." #uuid "..."
     (line
       :section chorus
-      :lyrics ["Amazing" "grace" "how" "sweet" "the" "sound"]
+      :lyrics ["A-" "ma-" "zing" "grace" "how" "sweet" "the" "sound"]
       :chords
         ((chord :symbol G :attach-to-token 0)
-         (chord :symbol C :attach-to-token 1)
-         (chord :symbol G/B :attach-to-token 4)
-         (chord :symbol N.C. :attach-to-token 5)))))
+         (chord :symbol C :attach-to-token 3)
+         (chord :symbol G/B :attach-to-token 6)
+         (chord :symbol N.C. :attach-to-token 7))
+      :lyric-extensions
+        ((melisma :from-token 0 :to-token 2)
+         (melisma :from-token 4 :to-token 5)))))
 ```
 
 - `:capo` captures chart transposition semantics used by guitar- and worship-oriented workflows.
+- `song-form` / `section` make named song regions explicit instead of relying only on prose labels.
 - `:attach-to-token` makes chord-over-lyric alignment explicit for musician-facing charts.
-- Common song sections such as `intro`, `verse`, `chorus`, `bridge`, `tag`, `outro`, and `vamp` MAY be used as `:section` labels in chart-oriented views.
+- `:lyric-extensions` with `melisma` captures a lyric extension across multiple sung notes or tokens.
+- Common song sections such as `intro`, `verse`, `chorus`, `bridge`, `tag`, `outro`, and `vamp` MAY be used as `:section` labels or `section :type` values in chart-oriented views.
 - The same harmonic content MAY also be projected as relative harmony for Nashville-number workflows or other scale-degree chart systems without changing canonical song meaning.
 
 #### Evidence, Provenance, and Conflicting Hypotheses
