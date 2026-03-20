@@ -113,10 +113,11 @@
   {
     "id": "audio_time_alignment",
     "category": "evidence_fusion",
-    "description": "Evidence-fusion workflows should explicitly support aligning song facts to audio time in seconds or equivalent absolute audio spans.",
+    "description": "Evidence-fusion workflows should explicitly support aligning song facts to audio time in seconds with first-class audio span fields.",
     "patterns": [
       ["MRS-Specification-RFC.mdx", "audio"],
-      ["MRS-Specification-RFC.mdx", "seconds|sec|time span|audio span|alignment"]
+      ["MRS-Specification-RFC.mdx", ":audio-start-sec|:time-start-sec"],
+      ["MRS-Specification-RFC.mdx", ":audio-end-sec|:time-end-sec"]
     ]
   },
   {
