@@ -689,6 +689,8 @@ When a song is assembled from multiple inputs (chart, lyric sheet, engraved lead
   (region :measures #uuid "..." #uuid "..."
     :provenance [chart-v1 lead-sheet audio-pass-1]
     :confidence 0.82
+    :audio-start-sec 42.38
+    :audio-end-sec 47.91
     :alternatives
       ((hypothesis
          :source chart-v1
@@ -697,12 +699,15 @@ When a song is assembled from multiple inputs (chart, lyric sheet, engraved lead
        (hypothesis
          :source audio-pass-1
          :confidence 0.39
+         :audio-start-sec 42.38
+         :audio-end-sec 44.02
          (chord :beat 0 :symbol Em7)))
     (chord :beat 0 :symbol G/B)))
 ```
 
 - `:provenance` records which sources supported the canonical claim.
 - `:confidence` records the system's confidence in the chosen claim.
+- `:audio-start-sec` / `:audio-end-sec` align a claim or hypothesis to absolute audio time in seconds.
 - `:alternatives` stores conflicting hypotheses when multiple sources disagree.
 - A lyric sheet MAY be treated as the authoritative source for text while still preserving alternate lyric variants from charts, lead sheets, or live-performance transcripts.
 - Canonical chart truth and performed/audio reality MAY diverge; for example, an audio recording may contain a performed repeat that is preserved as an alternative hypothesis or performance-specific annotation without forcing the canonical chart to change.
