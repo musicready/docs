@@ -346,6 +346,7 @@ The version number follows semantic versioning (MAJOR.MINOR). Parsers MUST rejec
 | `:time` | fraction | Default time signature |
 | `:tempo` | integer | Default tempo in BPM |
 | `:tempo-text` | string | Tempo marking text |
+| `:capo` | integer | Default capo fret for chart-oriented song views |
 
 ### 4.4 Measures Section
 
@@ -380,6 +381,7 @@ The version number follows semantic versioning (MAJOR.MINOR). Parsers MUST rejec
 | `:time` | NO | fraction | Time signature (inherits if omitted) |
 | `:key` | NO | pitch-class | Key signature (inherits if omitted) |
 | `:tempo` | NO | integer | Tempo in BPM (inherits if omitted) |
+| `:pickup` | NO | rational | Anacrusis / pickup duration when a song opens with an incomplete bar |
 
 ### 4.5 Event Syntax
 
@@ -463,6 +465,24 @@ Decimal literals (e.g., `2.5`) are NOT permitted.
 | `:grace` | boolean | Grace note flag |
 | `:cue` | boolean | Cue note flag |
 | `:cue-source` | instrument-id | Source instrument for cue |
+
+#### Pickup / Anacrusis Measures
+
+Songs and lead sheets often begin with an incomplete bar. MRS-S represents this with `:pickup` on the opening measure:
+
+```clojure
+(measure
+  :id #uuid "..."
+  :number 0
+  :beat-start 0
+  :time 4/4
+  :pickup 1
+  (flute-1
+    (v1
+      (: 0 G4.q :id #uuid "..."))))
+```
+
+In the example above, the song begins with a one-beat anacrusis before the first full bar.
 
 ### 4.6 Spans Section
 
@@ -632,6 +652,32 @@ A placeholder marks a region as intentionally incomplete. Common `:intent` value
 ```
 
 `harmony-plan` captures harmonic intent before final voicing is written into events.
+
+#### Song and Chart Conveniences
+
+For chart-oriented song views, MRS-S MAY represent capo metadata and explicit chord-over-lyric attachment.
+
+```clojure
+(meta
+  :title "Amazing Grace"
+  :key G
+  :capo 2)
+
+(harmony-plan
+  (region :measures #uuid "..." #uuid "..."
+    (line
+      :section chorus
+      :lyrics ["Amazing" "grace" "how" "sweet" "the" "sound"]
+      :chords
+        ((chord :symbol G :attach-to-token 0)
+         (chord :symbol C :attach-to-token 1)
+         (chord :symbol G/B :attach-to-token 4)
+         (chord :symbol N.C. :attach-to-token 5)))))
+```
+
+- `:capo` captures chart transposition semantics used by guitar- and worship-oriented workflows.
+- `:attach-to-token` makes chord-over-lyric alignment explicit for musician-facing charts.
+- Common song sections such as `intro`, `verse`, `chorus`, `bridge`, `tag`, `outro`, and `vamp` MAY be used as `:section` labels in chart-oriented views.
 
 ---
 
