@@ -18,3 +18,5 @@
 {"run":12,"commit":"87f7653","metric":0,"metrics":{},"status":"keep","description":"Aligned appendix grammar with canonical `:task` naming and removed stale unsupported `:sec-start` references from the RFC and glossary, clearing appendix parity drift.","timestamp":1774047071163,"segment":5,"confidence":null}
 {"type":"config","name":"MRS syntax completeness side-guide parity","metricName":"syntax_gaps","metricUnit":"","bestDirection":"lower"}
 {"run":13,"commit":"c2beece","metric":1,"metrics":{},"status":"keep","description":"Rebased the benchmark onto side-guide parity, adding a check that `agentic-operations.mdx` mirrors canonical lane-bundle coverage; new baseline is 1 syntax gap.","timestamp":1774047111107,"segment":6,"confidence":null}
+{"run":14,"commit":"78c73b1","metric":0,"metrics":{},"status":"keep","description":"Added `lyrics-pass` to `agentic-operations.mdx` so the side-guide matches canonical lane-bundle coverage and no longer omits lyric workflows.","timestamp":1774047122160,"segment":6,"confidence":null}
+{"type":"config","name":"MRS song representation completeness","metricName":"representation_gaps","metricUnit":"","bestDirection":"lower"}
