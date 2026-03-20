@@ -8,12 +8,29 @@
     ]
   },
   {
+    "id": "explicit_song_section_regions",
+    "category": "song_semantics",
+    "description": "Songs should be able to represent named section regions explicitly, not only mention section labels in prose.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "\\(section"],
+      ["MRS-Specification-RFC.mdx", ":type verse|:type chorus|:type bridge|:type tag|:type vamp"]
+    ]
+  },
+  {
     "id": "lyrics_syllabification",
     "category": "song_semantics",
     "description": "Lyrics should support syllable-level attachment.",
     "patterns": [
       ["MRS-Specification-RFC.mdx", ":lyrics"],
       ["MRS-Specification-RFC.mdx", "syllabic"]
+    ]
+  },
+  {
+    "id": "lyric_melisma_support",
+    "category": "song_semantics",
+    "description": "Songs should explicitly support melisma or lyric extension across multiple notes, not only single-syllable attachment.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "melisma|syllabic extend|lyric extension"]
     ]
   },
   {

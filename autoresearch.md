@@ -42,3 +42,4 @@ Improve MRS so it can concretely represent real songs, chart workflows, and mult
 - Next likely frontier is stronger evidence-fusion support: first-class provenance and confidence, explicit conflicting-hypothesis modeling, and a clearer distinction between canonical chart truth and performed/audio divergence.
 - After that, likely concrete gaps are Nashville-number friendliness for worship charts, explicit audio-time alignment, and lyric-sheet variant handling across multiple sources.
 - Audio alignment is especially important not to hand-wave: the benchmark should require explicit audio-span semantics in seconds, not just prose mentioning audio.
+- Additional likely blind spots are explicit song-form regions (not just prose names like “chorus”) and lyric melisma/extension semantics across multiple notes.
