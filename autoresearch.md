@@ -40,3 +40,4 @@ Improve MRS so it can concretely represent real songs, chart workflows, and mult
 - Current phase shifts to a concrete capability corpus covering three layers: canonical song semantics, practical chart/worship workflows, and provenance/confidence/evidence-fusion support.
 - Initial concrete gaps included song-specific section labels, capo/chart semantics, chord-over-lyric attachment, and pickup measures; those are now addressed canonically.
 - Next likely frontier is stronger evidence-fusion support: first-class provenance and confidence, explicit conflicting-hypothesis modeling, and a clearer distinction between canonical chart truth and performed/audio divergence.
+- After that, likely concrete gaps are Nashville-number friendliness for worship charts, explicit audio-time alignment, and lyric-sheet variant handling across multiple sources.

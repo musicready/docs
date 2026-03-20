@@ -60,6 +60,14 @@
     ]
   },
   {
+    "id": "nashville_number_friendly_chart_projection",
+    "category": "chart_workflows",
+    "description": "Chart workflows should acknowledge Nashville-number or relative-harmony projections used in worship and session contexts.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "Nashville|scale-degree|relative harmony"]
+    ]
+  },
+  {
     "id": "slash_chords_and_no_chord",
     "category": "chart_workflows",
     "description": "Chart harmony should explicitly cover slash chords and no-chord passages.",
@@ -100,6 +108,24 @@
     "patterns": [
       ["MRS-Specification-RFC.mdx", "performed repeat|performance reality|audio"],
       ["MRS-Specification-RFC.mdx", "canonical"]
+    ]
+  },
+  {
+    "id": "audio_time_alignment",
+    "category": "evidence_fusion",
+    "description": "Evidence-fusion workflows should explicitly support aligning song facts to audio time in seconds or equivalent absolute audio spans.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "audio"],
+      ["MRS-Specification-RFC.mdx", "seconds|sec|time span|audio span|alignment"]
+    ]
+  },
+  {
+    "id": "lyric_sheet_variants",
+    "category": "evidence_fusion",
+    "description": "Multi-source song ingestion should explicitly cover lyric-sheet authority and alternate lyric variants across sources.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "lyric sheet|lyrics sheet"],
+      ["MRS-Specification-RFC.mdx", "alternate lyric|lyric variant|variant lyric"]
     ]
   }
 ]
