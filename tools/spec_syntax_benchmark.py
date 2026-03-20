@@ -42,6 +42,12 @@ CHECKLIST = [
         ],
     },
     {
+        "name": "quick reference uses canonical working-set field names",
+        "patterns": [
+            ("appendix/quick-reference.mdx", r"`:task`"),
+        ],
+    },
+    {
         "name": "placeholder syntax promoted into canonical RFC",
         "patterns": [
             ("MRS-Specification-RFC.mdx", r"\(placeholder\b"),
@@ -128,6 +134,20 @@ CONTRADICTIONS = [
         "if_all": [
             ("MRS-Specification-RFC.mdx", r"\| MUSIC-002 \| ERROR \| Duration overflow \(exceeds measure\) \|"),
             ("validation-rules.mdx", r"\| MUSIC-002 \| ERROR \| Span endpoints reversed \(from > to\) \|"),
+        ],
+    },
+    {
+        "name": "quick reference marks :source-hash optional despite working-set docs requiring it",
+        "if_all": [
+            ("appendix/quick-reference.mdx", r"\| `:source-hash` \| No \|"),
+            ("working-set-envelope.mdx", r"\| `:source-hash` \| string \| SHA-256 hash of source state \(conflict detection\) \|"),
+        ],
+    },
+    {
+        "name": "quick reference uses :task-context while canonical docs use :task",
+        "if_all": [
+            ("appendix/quick-reference.mdx", r"`:task-context`"),
+            ("working-set-envelope.mdx", r"\| `:task` \| string \| Natural language task description \|"),
         ],
     },
 ]
