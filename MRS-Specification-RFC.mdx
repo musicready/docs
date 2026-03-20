@@ -1747,10 +1747,19 @@ The orchestrator MAY apply valid operations and reject invalid ones, or reject t
 | Rule | Severity | Description |
 |------|----------|-------------|
 | MUSIC-001 | ERROR | Tie connects different pitches |
-| MUSIC-002 | ERROR | Duration overflow (exceeds measure) |
+| MUSIC-002 | ERROR | Span endpoints reversed (from > to) |
 | MUSIC-003 | WARNING | Pitch out of instrument range |
 | MUSIC-004 | WARNING | Parallel fifths/octaves |
 | MUSIC-005 | WARNING | Voice crossing |
+| MUSIC-006 | WARNING | Large melodic leap (> octave) |
+
+#### Constraint Rules
+
+| Rule | Severity | Description |
+|------|----------|-------------|
+| CONST-001 | ERROR | Violates range constraint |
+| CONST-002 | WARNING | Violates avoid constraint |
+| CONST-003 | INFO | Does not satisfy prefer constraint |
 
 #### Permission Rules
 

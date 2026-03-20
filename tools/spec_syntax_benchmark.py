@@ -35,6 +35,13 @@ CHECKLIST = [
         ],
     },
     {
+        "name": "extended musical rule set promoted into canonical RFC",
+        "patterns": [
+            ("MRS-Specification-RFC.mdx", r"MUSIC-006"),
+            ("MRS-Specification-RFC.mdx", r"Large melodic leap"),
+        ],
+    },
+    {
         "name": "placeholder syntax promoted into canonical RFC",
         "patterns": [
             ("MRS-Specification-RFC.mdx", r"\(placeholder\b"),
@@ -121,13 +128,6 @@ CONTRADICTIONS = [
         "if_all": [
             ("MRS-Specification-RFC.mdx", r"\| MUSIC-002 \| ERROR \| Duration overflow \(exceeds measure\) \|"),
             ("validation-rules.mdx", r"\| MUSIC-002 \| ERROR \| Span endpoints reversed \(from > to\) \|"),
-        ],
-    },
-    {
-        "name": "validation rule count drift between RFC and validation-rules",
-        "if_all": [
-            ("MRS-Specification-RFC.mdx", r"\| MUSIC-005 \| WARNING \| Voice crossing \|"),
-            ("validation-rules.mdx", r"\| MUSIC-006 \| WARNING \| Large melodic leap \(> octave\) \|"),
         ],
     },
 ]
