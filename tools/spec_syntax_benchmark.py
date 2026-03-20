@@ -21,6 +21,20 @@ CHECKLIST = [
         ],
     },
     {
+        "name": "lyrics-pass lane bundle represented in quick reference",
+        "patterns": [
+            ("appendix/quick-reference.mdx", r"lyrics-pass"),
+            ("appendix/quick-reference.mdx", r"Lyric writing and alignment|Write lyrics"),
+        ],
+    },
+    {
+        "name": "constraint rules promoted into canonical RFC",
+        "patterns": [
+            ("MRS-Specification-RFC.mdx", r"CONST-001"),
+            ("MRS-Specification-RFC.mdx", r"Constraint Rules"),
+        ],
+    },
+    {
         "name": "placeholder syntax promoted into canonical RFC",
         "patterns": [
             ("MRS-Specification-RFC.mdx", r"\(placeholder\b"),
@@ -75,13 +89,6 @@ CONTRADICTIONS = [
         ],
     },
     {
-        "name": "validation rule code mismatch for PERM-001",
-        "if_all": [
-            ("MRS-Specification-RFC.mdx", r"\| PERM-001 \| ERROR \| Operation outside granted lanes \|"),
-            ("validation-rules.mdx", r"\| PERM-001 \| Operation type not allowed \|"),
-        ],
-    },
-    {
         "name": "structural-index optionality contradiction",
         "if_all": [
             ("MRS-Specification-RFC.mdx", r"\(structural-index <index-content>\)\s*; OPTIONAL"),
@@ -107,6 +114,20 @@ CONTRADICTIONS = [
         "if_all": [
             ("MRS-Specification-RFC.mdx", r"\(woodwind-2\s+\(instrument-change"),
             ("MRS-Specification-RFC.mdx", r"In measure content, use \*\*instrument ID\*\* \(not player ID\)"),
+        ],
+    },
+    {
+        "name": "validation rule code mismatch for MUSIC-002",
+        "if_all": [
+            ("MRS-Specification-RFC.mdx", r"\| MUSIC-002 \| ERROR \| Duration overflow \(exceeds measure\) \|"),
+            ("validation-rules.mdx", r"\| MUSIC-002 \| ERROR \| Span endpoints reversed \(from > to\) \|"),
+        ],
+    },
+    {
+        "name": "validation rule count drift between RFC and validation-rules",
+        "if_all": [
+            ("MRS-Specification-RFC.mdx", r"\| MUSIC-005 \| WARNING \| Voice crossing \|"),
+            ("validation-rules.mdx", r"\| MUSIC-006 \| WARNING \| Large melodic leap \(> octave\) \|"),
         ],
     },
 ]
