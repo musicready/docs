@@ -297,7 +297,7 @@ MRS-S is an S-expression format optimized for complete semantic fidelity, human 
   (layout <layout-hints>))               ; OPTIONAL
 ```
 
-All top-level sections except `overlays`, `alternatives`, and `layout` are REQUIRED. Sections MUST appear in the order shown.
+All top-level sections except `overlays`, `structural-index`, `alternatives`, and `layout` are OPTIONAL. `meta`, `players`, `instruments`, `measures`/`movements`, and `spans` are REQUIRED. Sections MUST appear in the order shown.
 
 ### 4.2 Version Declaration
 
@@ -579,6 +579,60 @@ Layout hints are NON-NORMATIVE suggestions for rendering engines.
     :label "Fl. 1, 2"))
 ```
 
+### 4.13 Draft and Sketch States
+
+MRS-S MAY encode intentionally incomplete musical content when a score is still being developed. This removes the ambiguity between “explicit rest” and “not written yet”.
+
+#### Validation Level
+
+```clojure
+(meta
+  :title "New Piece"
+  :validation-level permissive)
+```
+
+Validation levels are:
+- `strict` — no placeholders; all required musical content must be present
+- `permissive` — placeholders and plans are allowed, but existing content must still validate
+- `sketch` — basic structural validation only, suitable for early ideation
+
+#### Placeholder Regions
+
+```clojure
+(placeholder
+  :id #uuid "..."
+  :measures #uuid "..." #uuid "..."
+  :instruments [violin-1 violin-2 viola cello]
+  :intent accompaniment
+  :description "Strings accompany flute melody")
+```
+
+A placeholder marks a region as intentionally incomplete. Common `:intent` values include `melody`, `accompaniment`, `countermelody`, `harmony`, `orchestration`, `texture`, and `rhythm`.
+
+#### Sketch Rhythm
+
+```clojure
+(sketch-rhythm
+  :id #uuid "..."
+  :measure #uuid "..."
+  :instrument flute-1
+  :voice v1
+  :rhythm [q e e h]
+  :description "Main theme rhythm, pitches pending")
+```
+
+#### Harmony Plan
+
+```clojure
+(harmony-plan
+  (region :measures #uuid "..." #uuid "..."
+    (chord :beat 0 :symbol Cm)
+    (chord :beat 2 :symbol Fm)
+    (chord :beat 0 :symbol G7)))
+```
+
+`harmony-plan` captures harmonic intent before final voicing is written into events.
+
 ---
 
 ## 5. MRS-Ops: The Mutation Protocol
@@ -737,6 +791,34 @@ The orchestrator:
   :beat 0
   :to piccolo)
 ```
+
+#### 5.3.10 Resolve Placeholder
+
+```clojure
+(resolve-placeholder
+  :placeholder-id #uuid "..."
+  :content
+    ((create-event :tmp-id "e1" :measure #uuid "..."
+                   :instrument clarinet-bb :voice v1
+                   :beat 0 :pitch G4 :duration h)
+     (create-event :tmp-id "e2" :measure #uuid "..."
+                   :instrument clarinet-bb :voice v1
+                   :beat 2 :pitch Bb4 :duration h)))
+```
+
+Replaces a placeholder region with concrete operations. The orchestrator validates that the generated content stays within the placeholder scope.
+
+#### 5.3.11 Refine Placeholder
+
+```clojure
+(refine-placeholder
+  :placeholder-id #uuid "..."
+  :add-sketch-rhythm
+    (sketch-rhythm :instrument clarinet-bb :voice v1
+                   :rhythm [h h]))
+```
+
+Adds structured detail to an existing placeholder without marking it fully resolved.
 
 ### 5.4 Temporary ID Rules
 
@@ -916,12 +998,13 @@ none                  ; Concert pitch
 
 ### 6.5 Instrument Changes
 
-When a player switches instruments mid-score:
+When a player switches instruments mid-score, the change is declared inside the current instrument block; subsequent measure content uses instrument IDs:
 
 ```clojure
 (measure :id #uuid "..." :number 45
-  (woodwind-2
-    (instrument-change :to piccolo :beat 0)
+  (flute-2
+    (instrument-change :to piccolo :beat 0))
+  (piccolo
     (v1
       (: 0 D6.q :id #uuid "...")
       ...)))

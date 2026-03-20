@@ -26,7 +26,7 @@ Add `.` for dotted, `..` for double-dotted.
 | Property | Description | Computed By |
 |----------|-------------|-------------|
 | `:id` | Stable UUIDv7 identifier | Orchestrator |
-| `:at` | Absolute beat position | Orchestrator (derived) |
+| `:at` | Absolute beat position (derived, optional in storage) | Orchestrator |
 
 ### Measure Properties
 
@@ -55,6 +55,17 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `:tech` | pizz, arco, legno, etc. | Playing technique |
 | `:stem` | up, down | Stem direction |
 | `:grace` | true/false | Grace note |
+
+## Draft-State Syntax
+
+| Feature | Purpose |
+|---------|---------|
+| `:validation-level` | Chooses `strict`, `permissive`, or `sketch` validation |
+| `placeholder` | Marks a region as intentionally incomplete |
+| `sketch-rhythm` | Captures rhythm before final pitch decisions |
+| `harmony-plan` | Captures chord intent before final voicing |
+| `resolve-placeholder` | Replaces a placeholder with concrete operations |
+| `refine-placeholder` | Adds detail without fully resolving a placeholder |
 
 ## Lane Bundles
 

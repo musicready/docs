@@ -36,7 +36,7 @@ rational     <- INT (('+' INT '/' INT) | ('/' INT))?
 beat         <- rational
 ```
 
-Note: The `:at` field (absolute beat position) is a derived field computed by the orchestrator—it appears in stored MRS-S but is not provided in agent output.
+Note: The `:at` field (absolute beat position) is a derived field computed by the orchestrator. Implementations MAY materialize it, but it is not required in canonical MRS-S storage and is never provided in agent output.
 
 ## MRS-Ops Key Productions
 
@@ -61,6 +61,16 @@ create-span  <- '(' 'create-span' ':tmp-id' STRING ':type' span-type
                 ':from' ref ':to' ref attributes* ')'
 
 ref          <- uuid | STRING  ; UUID or tmp-id
+
+placeholder  <- '(' 'placeholder' ':id' uuid ':measures' uuid uuid
+                ':instruments' '[' identifier* ']' ':intent' identifier
+                ':description' STRING ')'
+sketch-rhythm <- '(' 'sketch-rhythm' ':id' uuid ':measure' uuid
+                 ':instrument' identifier ':voice' voice-id
+                 ':rhythm' '[' duration* ']' ':description' STRING ')'
+harmony-plan <- '(' 'harmony-plan' region* ')'
+resolve-placeholder <- '(' 'resolve-placeholder' ':placeholder-id' uuid ':content' '(' operation* ')' ')'
+refine-placeholder <- '(' 'refine-placeholder' ':placeholder-id' uuid extension-payload ')'
 ```
 
 Key differences between MRS-S and MRS-Ops:

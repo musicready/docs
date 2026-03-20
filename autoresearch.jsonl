@@ -1,1 +1,2 @@
 {"type":"config","name":"MRS syntax completeness","metricName":"syntax_gaps","metricUnit":"","bestDirection":"lower"}
+{"run":1,"commit":"37a19e3","metric":21,"metrics":{},"status":"keep","description":"Baseline: added deterministic syntax-completeness benchmark for the MRS spec, measuring missing canonical draft-state coverage, cross-doc contradictions, and unresolved syntax TBDs.","timestamp":1774046413416,"segment":0,"confidence":null}

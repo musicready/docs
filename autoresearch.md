@@ -34,3 +34,4 @@ Improve the MRS specification so the syntax design is more complete, internally 
 ## What's Been Tried
 - Initial benchmark defined around measurable doc-level syntax gaps: missing canonical coverage, contradictions, and unresolved markers.
 - Early likely targets identified from a quick read: draft-state syntax lives outside the main RFC, `:at` handling is inconsistent across docs, structural-index optionality looks contradictory, and instrument/player measure-content examples may conflict.
+- First substantive pass integrated draft/sketch syntax into the canonical RFC, added placeholder operations, aligned grammar and quick-reference docs, clarified `structural-index` optionality, fixed `:at` wording, and rewrote unresolved `TBD` markers into explicit “pending/planned” language.
