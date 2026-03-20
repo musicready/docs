@@ -6,6 +6,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CHECKLIST = [
     {
+        "name": "layers syntax promoted into canonical RFC",
+        "patterns": [
+            ("MRS-Specification-RFC.mdx", r"## 11\. Data Model"),
+            ("MRS-Specification-RFC.mdx", r"Layers"),
+            ("MRS-Specification-RFC.mdx", r"\(layer 1"),
+        ],
+    },
+    {
+        "name": "lyrics-pass lane bundle promoted into canonical RFC",
+        "patterns": [
+            ("MRS-Specification-RFC.mdx", r"lyrics-pass"),
+            ("MRS-Specification-RFC.mdx", r"Lyric writing and alignment"),
+        ],
+    },
+    {
         "name": "placeholder syntax promoted into canonical RFC",
         "patterns": [
             ("MRS-Specification-RFC.mdx", r"\(placeholder\b"),
@@ -47,6 +62,26 @@ CHECKLIST = [
 
 CONTRADICTIONS = [
     {
+        "name": "revision history mentions :sec-start without current spec support",
+        "if_all": [
+            ("appendix/revision-history.mdx", r":sec-start"),
+        ],
+    },
+    {
+        "name": "validation rule code mismatch for STRUCT-004",
+        "if_all": [
+            ("MRS-Specification-RFC.mdx", r"\| STRUCT-004 \| ERROR \| Reference to non-existent UUID \|"),
+            ("validation-rules.mdx", r"\| STRUCT-004 \| ERROR \| Duration overflow \(exceeds measure\) \|"),
+        ],
+    },
+    {
+        "name": "validation rule code mismatch for PERM-001",
+        "if_all": [
+            ("MRS-Specification-RFC.mdx", r"\| PERM-001 \| ERROR \| Operation outside granted lanes \|"),
+            ("validation-rules.mdx", r"\| PERM-001 \| Operation type not allowed \|"),
+        ],
+    },
+    {
         "name": "structural-index optionality contradiction",
         "if_all": [
             ("MRS-Specification-RFC.mdx", r"\(structural-index <index-content>\)\s*; OPTIONAL"),
@@ -85,6 +120,7 @@ UNRESOLVED_PATTERNS = [
 UNRESOLVED_FILES = [
     ROOT / "draft-states.mdx",
     ROOT / "problem-and-approach.mdx",
+    ROOT / "appendix/revision-history.mdx",
 ]
 
 
