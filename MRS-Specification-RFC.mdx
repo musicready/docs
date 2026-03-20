@@ -678,6 +678,7 @@ For chart-oriented song views, MRS-S MAY represent capo metadata and explicit ch
 - `:capo` captures chart transposition semantics used by guitar- and worship-oriented workflows.
 - `:attach-to-token` makes chord-over-lyric alignment explicit for musician-facing charts.
 - Common song sections such as `intro`, `verse`, `chorus`, `bridge`, `tag`, `outro`, and `vamp` MAY be used as `:section` labels in chart-oriented views.
+- The same harmonic content MAY also be projected as relative harmony for Nashville-number workflows or other scale-degree chart systems without changing canonical song meaning.
 
 #### Evidence, Provenance, and Conflicting Hypotheses
 
@@ -703,6 +704,7 @@ When a song is assembled from multiple inputs (chart, lyric sheet, engraved lead
 - `:provenance` records which sources supported the canonical claim.
 - `:confidence` records the system's confidence in the chosen claim.
 - `:alternatives` stores conflicting hypotheses when multiple sources disagree.
+- A lyric sheet MAY be treated as the authoritative source for text while still preserving alternate lyric variants from charts, lead sheets, or live-performance transcripts.
 - Canonical chart truth and performed/audio reality MAY diverge; for example, an audio recording may contain a performed repeat that is preserved as an alternative hypothesis or performance-specific annotation without forcing the canonical chart to change.
 
 ---
