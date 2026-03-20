@@ -96,8 +96,8 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `:instruments` | Yes | List of instrument IDs to include |
 | `:voices` | No | List of voice IDs (default: all) |
 | `:display-hint` | No | Human-readable measure numbers |
-| `:source-hash` | No | SHA-256 for conflict detection |
-| `:task-context` | No | Human-readable task description |
+| `:source-hash` | Yes | SHA-256 hash of source state (conflict detection) |
+| `:task` | No | Human-readable task description |
 | `:constraints` | No | Validation rules for agent output |
 
 ## Dynamics
