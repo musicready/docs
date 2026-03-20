@@ -82,14 +82,14 @@ Key differences between MRS-S and MRS-Ops:
 ## Working Set Envelope Key Productions
 
 ```peg
-envelope     <- '(' 'working-set' version scope task-context? constraints?
+envelope     <- '(' 'working-set' version scope task? constraints?
                 ':content' mrs-s-fragment context-views* ')'
 
 response     <- '(' 'mrs-ops' version ':scope-hash' STRING 
                 ':ops' '(' operation* ')' rationale? ')'
 
 scope        <- ':scope' '(' ':measures' uuid uuid ')' '(' ':instruments' '[' inst-id* ']' ')'
-task-context <- ':task-context' STRING
+task         <- ':task' STRING
 context-view <- '(' 'context-view' ':type' view-type ':content' view-content ')'
 ```
 
