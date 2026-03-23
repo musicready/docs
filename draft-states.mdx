@@ -16,7 +16,7 @@ Early-stage composition is inherently incomplete:
 
 Without draft states:
 1. **Forced completeness** leads to hallucinated filler
-2. **Empty measures** are ambiguous (rest or TBD?)
+2. **Empty measures** are ambiguous (rest or intentionally unfinished?)
 3. **Intent is lost** — an empty measure might mean "rest" or "to be filled"
 
 ## Placeholder Primitives
@@ -45,13 +45,13 @@ Mark a region as intentionally incomplete:
 
 | Intent | Description |
 |--------|-------------|
-| `:melody` | Melodic content TBD |
-| `:accompaniment` | Accompaniment pattern TBD |
-| `:countermelody` | Counter-line TBD |
-| `:harmony` | Harmonic content TBD |
-| `:orchestration` | Orchestration TBD |
-| `:texture` | General texture/pad TBD |
-| `:rhythm` | Rhythmic pattern TBD |
+| `:melody` | Planned melodic content |
+| `:accompaniment` | Planned accompaniment pattern |
+| `:countermelody` | Planned counter-line |
+| `:harmony` | Planned harmonic content |
+| `:orchestration` | Planned orchestration |
+| `:texture` | Planned texture or pad layer |
+| `:rhythm` | Planned rhythmic pattern |
 
 ### Sketch Rhythm
 
@@ -64,7 +64,7 @@ Provide rhythm without final pitches:
   :instrument flute-1
   :voice v1
   :rhythm [q e e h]
-  :description "Main theme rhythm, pitches TBD")
+  :description "Main theme rhythm, pitches pending")
 ```
 
 ### Harmonic Sketch
@@ -138,7 +138,7 @@ Minimal validation for early drafts:
     (measure :id #uuid "..." :number 1 :beat-start 0 :time 4/4
       (placeholder :instruments [flute-1 clarinet-bb violin-1]
                    :intent orchestration
-                   :description "Full orchestration TBD")))
+                   :description "Full orchestration pending")))
   (spans)
   (harmony-plan
     (region :measures #uuid "..." #uuid "..."

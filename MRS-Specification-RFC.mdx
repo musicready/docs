@@ -138,7 +138,7 @@ MRS uses different representations optimized for different purposes:
 
 The orchestrator is the sole authority for:
 - UUID minting (agents use temporary IDs)
-- Derived field computation (`:at`, `:beat-start`, `:sec-start`)
+- Derived field computation (`:at`, `:beat-start`)
 - Canonical state management
 - Validation and application of changes
 
@@ -297,7 +297,7 @@ MRS-S is an S-expression format optimized for complete semantic fidelity, human 
   (layout <layout-hints>))               ; OPTIONAL
 ```
 
-All top-level sections except `overlays`, `alternatives`, and `layout` are REQUIRED. Sections MUST appear in the order shown.
+All top-level sections except `overlays`, `structural-index`, `alternatives`, and `layout` are OPTIONAL. `meta`, `players`, `instruments`, `measures`/`movements`, and `spans` are REQUIRED. Sections MUST appear in the order shown.
 
 ### 4.2 Version Declaration
 
@@ -346,6 +346,7 @@ The version number follows semantic versioning (MAJOR.MINOR). Parsers MUST rejec
 | `:time` | fraction | Default time signature |
 | `:tempo` | integer | Default tempo in BPM |
 | `:tempo-text` | string | Tempo marking text |
+| `:capo` | integer | Default capo fret for chart-oriented song views |
 
 ### 4.4 Measures Section
 
@@ -380,6 +381,7 @@ The version number follows semantic versioning (MAJOR.MINOR). Parsers MUST rejec
 | `:time` | NO | fraction | Time signature (inherits if omitted) |
 | `:key` | NO | pitch-class | Key signature (inherits if omitted) |
 | `:tempo` | NO | integer | Tempo in BPM (inherits if omitted) |
+| `:pickup` | NO | rational | Anacrusis / pickup duration when a song opens with an incomplete bar |
 
 ### 4.5 Event Syntax
 
@@ -463,6 +465,24 @@ Decimal literals (e.g., `2.5`) are NOT permitted.
 | `:grace` | boolean | Grace note flag |
 | `:cue` | boolean | Cue note flag |
 | `:cue-source` | instrument-id | Source instrument for cue |
+
+#### Pickup / Anacrusis Measures
+
+Songs and lead sheets often begin with an incomplete bar. MRS-S represents this with `:pickup` on the opening measure:
+
+```clojure
+(measure
+  :id #uuid "..."
+  :number 0
+  :beat-start 0
+  :time 4/4
+  :pickup 1
+  (flute-1
+    (v1
+      (: 0 G4.q :id #uuid "..."))))
+```
+
+In the example above, the song begins with a one-beat anacrusis before the first full bar.
 
 ### 4.6 Spans Section
 
@@ -578,6 +598,129 @@ Layout hints are NON-NORMATIVE suggestions for rendering engines.
     :measures [#uuid "..." #uuid "..."]
     :label "Fl. 1, 2"))
 ```
+
+### 4.13 Draft and Sketch States
+
+MRS-S MAY encode intentionally incomplete musical content when a score is still being developed. This removes the ambiguity between “explicit rest” and “not written yet”.
+
+#### Validation Level
+
+```clojure
+(meta
+  :title "New Piece"
+  :validation-level permissive)
+```
+
+Validation levels are:
+- `strict` — no placeholders; all required musical content must be present
+- `permissive` — placeholders and plans are allowed, but existing content must still validate
+- `sketch` — basic structural validation only, suitable for early ideation
+
+#### Placeholder Regions
+
+```clojure
+(placeholder
+  :id #uuid "..."
+  :measures #uuid "..." #uuid "..."
+  :instruments [violin-1 violin-2 viola cello]
+  :intent accompaniment
+  :description "Strings accompany flute melody")
+```
+
+A placeholder marks a region as intentionally incomplete. Common `:intent` values include `melody`, `accompaniment`, `countermelody`, `harmony`, `orchestration`, `texture`, and `rhythm`.
+
+#### Sketch Rhythm
+
+```clojure
+(sketch-rhythm
+  :id #uuid "..."
+  :measure #uuid "..."
+  :instrument flute-1
+  :voice v1
+  :rhythm [q e e h]
+  :description "Main theme rhythm, pitches pending")
+```
+
+#### Harmony Plan
+
+```clojure
+(harmony-plan
+  (region :measures #uuid "..." #uuid "..."
+    (chord :beat 0 :symbol Cm)
+    (chord :beat 2 :symbol Fm)
+    (chord :beat 0 :symbol G7)))
+```
+
+`harmony-plan` captures harmonic intent before final voicing is written into events.
+
+#### Song and Chart Conveniences
+
+For chart-oriented song views, MRS-S MAY represent capo metadata, explicit song-form regions, lyric extension, and chord-over-lyric attachment.
+
+```clojure
+(meta
+  :title "Amazing Grace"
+  :key G
+  :capo 2)
+
+(song-form
+  (section :type verse :measures #uuid "..." #uuid "...")
+  (section :type chorus :measures #uuid "..." #uuid "...")
+  (section :type tag :measures #uuid "..." #uuid "..."))
+
+(harmony-plan
+  (region :measures #uuid "..." #uuid "..."
+    (line
+      :section chorus
+      :lyrics ["A-" "ma-" "zing" "grace" "how" "sweet" "the" "sound"]
+      :chords
+        ((chord :symbol G :attach-to-token 0)
+         (chord :symbol C :attach-to-token 3)
+         (chord :symbol G/B :attach-to-token 6)
+         (chord :symbol N.C. :attach-to-token 7))
+      :lyric-extensions
+        ((melisma :from-token 0 :to-token 2)
+         (melisma :from-token 4 :to-token 5)))))
+```
+
+- `:capo` captures chart transposition semantics used by guitar- and worship-oriented workflows.
+- `song-form` / `section` make named song regions explicit instead of relying only on prose labels.
+- `:attach-to-token` makes chord-over-lyric alignment explicit for musician-facing charts.
+- `:lyric-extensions` with `melisma` captures a lyric extension across multiple sung notes or tokens.
+- Common song sections such as `intro`, `verse`, `chorus`, `bridge`, `tag`, `outro`, and `vamp` MAY be used as `:section` labels or `section :type` values in chart-oriented views.
+- The same harmonic content MAY also be projected as relative harmony for Nashville-number workflows or other scale-degree chart systems without changing canonical song meaning.
+
+#### Evidence, Provenance, and Conflicting Hypotheses
+
+When a song is assembled from multiple inputs (chart, lyric sheet, engraved lead sheet, or audio), MRS-S MAY preserve evidence alongside the canonical representation.
+
+```clojure
+(harmony-plan
+  (region :measures #uuid "..." #uuid "..."
+    :provenance [chart-v1 lead-sheet audio-pass-1]
+    :confidence 0.82
+    :audio-start-sec 42.38
+    :audio-end-sec 47.91
+    :alternatives
+      ((hypothesis
+         :source chart-v1
+         :confidence 0.61
+         (chord :beat 0 :symbol G/B))
+       (hypothesis
+         :source audio-pass-1
+         :confidence 0.39
+         :audio-start-sec 42.38
+         :audio-end-sec 44.02
+         (chord :beat 0 :symbol Em7)))
+    (chord :beat 0 :symbol G/B)))
+```
+
+- `:provenance` records which sources supported the canonical claim.
+- `:confidence` records the system's confidence in the chosen claim.
+- `:audio-start-sec` / `:audio-end-sec` align a claim or hypothesis to absolute audio time in seconds.
+- `:alternatives` stores conflicting hypotheses when multiple sources disagree.
+- A lyric sheet MAY be treated as the authoritative source for text while still preserving alternate lyric variants from charts, lead sheets, or live-performance transcripts.
+- Canonical chart truth and performed/audio reality MAY diverge; for example, an audio recording may contain a performed repeat that is preserved as an alternative hypothesis or performance-specific annotation without forcing the canonical chart to change.
 
 ---
 
@@ -737,6 +880,34 @@ The orchestrator:
   :beat 0
   :to piccolo)
 ```
+
+#### 5.3.10 Resolve Placeholder
+
+```clojure
+(resolve-placeholder
+  :placeholder-id #uuid "..."
+  :content
+    ((create-event :tmp-id "e1" :measure #uuid "..."
+                   :instrument clarinet-bb :voice v1
+                   :beat 0 :pitch G4 :duration h)
+     (create-event :tmp-id "e2" :measure #uuid "..."
+                   :instrument clarinet-bb :voice v1
+                   :beat 2 :pitch Bb4 :duration h)))
+```
+
+Replaces a placeholder region with concrete operations. The orchestrator validates that the generated content stays within the placeholder scope.
+
+#### 5.3.11 Refine Placeholder
+
+```clojure
+(refine-placeholder
+  :placeholder-id #uuid "..."
+  :add-sketch-rhythm
+    (sketch-rhythm :instrument clarinet-bb :voice v1
+                   :rhythm [h h]))
+```
+
+Adds structured detail to an existing placeholder without marking it fully resolved.
 
 ### 5.4 Temporary ID Rules
 
@@ -916,12 +1087,13 @@ none                  ; Concert pitch
 
 ### 6.5 Instrument Changes
 
-When a player switches instruments mid-score:
+When a player switches instruments mid-score, the change is declared inside the current instrument block; subsequent measure content uses instrument IDs:
 
 ```clojure
 (measure :id #uuid "..." :number 45
-  (woodwind-2
-    (instrument-change :to piccolo :beat 0)
+  (flute-2
+    (instrument-change :to piccolo :beat 0))
+  (piccolo
     (v1
       (: 0 D6.q :id #uuid "...")
       ...)))
@@ -1454,6 +1626,24 @@ NOT permitted:
 
 Implementations MUST treat rationals as exact; no floating-point approximation.
 
+### 11.5 Voices and Layers
+
+Voices are independent melodic or rhythmic streams within an instrument. Single-staff instruments commonly use `v1` through `v4`. Keyboard instruments may use `:rh` and `:lh`, each containing one or more voices.
+
+Layers represent same-time sub-structure within a voice when notation needs overlapping content without inventing a new semantic voice.
+
+```clojure
+(v1
+  (layer 1
+    (: 0 C4.q :id #uuid "...")
+    (: 1 D4.q :id #uuid "..."))
+  (layer 2
+    (: 0 E4.q :id #uuid "...")
+    (: 1 F4.q :id #uuid "...")))
+```
+
+Layers do not replace voices; they refine notation inside a voice.
+
 ---
 
 ## 12. Orchestrator Contract
@@ -1507,6 +1697,10 @@ Common workflows grant multiple related lanes:
 (define-bundle full-compose
   :lanes [structure temporal harmonyPlan notes expression technique]
   :description "Full compositional control")
+
+(define-bundle lyrics-pass
+  :lanes [lyrics]
+  :description "Lyric writing and alignment")
 ```
 
 ### 12.4 Conflict Detection
@@ -1603,7 +1797,7 @@ Operations are validated in stages before application.
   :status rejected
   :stage permissions
   :errors
-    ((error :op 3 :code PERM-001 
+    ((error :op 3 :code PERM-002 
             :message "Operation modifies 'structure' lane, not granted"
             :detail (:op-type create-measure :granted-lanes [notes expression]))))
 ```
@@ -1631,10 +1825,10 @@ The orchestrator MAY apply valid operations and reject invalid ones, or reject t
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| STRUCT-001 | ERROR | Duplicate UUIDs |
-| STRUCT-002 | ERROR | Invalid measure numbers |
+| STRUCT-001 | ERROR | Would create duplicate UUID |
+| STRUCT-002 | ERROR | Invalid measure number |
 | STRUCT-003 | ERROR | Beat position out of bounds |
-| STRUCT-004 | ERROR | Reference to non-existent UUID |
+| STRUCT-004 | ERROR | Duration overflow (exceeds measure) |
 | STRUCT-005 | WARNING | Gap in measure numbering |
 
 #### Musical Rules
@@ -1642,18 +1836,27 @@ The orchestrator MAY apply valid operations and reject invalid ones, or reject t
 | Rule | Severity | Description |
 |------|----------|-------------|
 | MUSIC-001 | ERROR | Tie connects different pitches |
-| MUSIC-002 | ERROR | Duration overflow (exceeds measure) |
+| MUSIC-002 | ERROR | Span endpoints reversed (from > to) |
 | MUSIC-003 | WARNING | Pitch out of instrument range |
 | MUSIC-004 | WARNING | Parallel fifths/octaves |
 | MUSIC-005 | WARNING | Voice crossing |
+| MUSIC-006 | WARNING | Large melodic leap (> octave) |
+
+#### Constraint Rules
+
+| Rule | Severity | Description |
+|------|----------|-------------|
+| CONST-001 | ERROR | Violates range constraint |
+| CONST-002 | WARNING | Violates avoid constraint |
+| CONST-003 | INFO | Does not satisfy prefer constraint |
 
 #### Permission Rules
 
 | Rule | Severity | Description |
 |------|----------|-------------|
-| PERM-001 | ERROR | Operation outside granted lanes |
-| PERM-002 | ERROR | Operation outside granted scope |
-| PERM-003 | ERROR | Operation type not allowed |
+| PERM-001 | ERROR | Operation type not allowed |
+| PERM-002 | ERROR | Lane not granted |
+| PERM-003 | ERROR | Outside granted scope |
 | PERM-004 | ERROR | Modifying locked lane |
 
 ---

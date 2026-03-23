@@ -1,0 +1,149 @@
+[
+  {
+    "id": "song_sections_intro_verse_chorus_bridge_tag_outro_vamp",
+    "category": "song_semantics",
+    "description": "Canonical docs should explicitly support common song-form section labels used in charts and worship music.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "intro|verse|chorus|bridge|tag|outro|vamp"]
+    ]
+  },
+  {
+    "id": "explicit_song_section_regions",
+    "category": "song_semantics",
+    "description": "Songs should be able to represent named section regions explicitly, not only mention section labels in prose.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "\\(section"],
+      ["MRS-Specification-RFC.mdx", ":type verse|:type chorus|:type bridge|:type tag|:type vamp"]
+    ]
+  },
+  {
+    "id": "lyrics_syllabification",
+    "category": "song_semantics",
+    "description": "Lyrics should support syllable-level attachment.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", ":lyrics"],
+      ["MRS-Specification-RFC.mdx", "syllabic"]
+    ]
+  },
+  {
+    "id": "lyric_melisma_support",
+    "category": "song_semantics",
+    "description": "Songs should explicitly support melisma or lyric extension across multiple notes, not only single-syllable attachment.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "melisma|syllabic extend|lyric extension"]
+    ]
+  },
+  {
+    "id": "harmony_symbols_and_functions",
+    "category": "song_semantics",
+    "description": "Harmony should support chord symbols and functions independent of full voicing.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "harmony-plan"],
+      ["MRS-Specification-RFC.mdx", ":symbol"],
+      ["MRS-Specification-RFC.mdx", ":function"]
+    ]
+  },
+  {
+    "id": "pickup_or_anacrusis_support",
+    "category": "song_semantics",
+    "description": "Songs should be able to represent pickup measures or anacrusis explicitly.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "pickup|anacrusis"]
+    ]
+  },
+  {
+    "id": "chord_over_lyric_chart_alignment",
+    "category": "chart_workflows",
+    "description": "Chart workflows should explicitly describe how chord symbols attach to lyric tokens or positions for musician-facing charts.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "chord-over-lyric|attach_to_token|lyric token|lyric alignment"]
+    ]
+  },
+  {
+    "id": "capo_support",
+    "category": "chart_workflows",
+    "description": "Song/chart workflows should explicitly support capo metadata or equivalent chart transposition semantics.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "capo"]
+    ]
+  },
+  {
+    "id": "chart_repeat_navigation",
+    "category": "chart_workflows",
+    "description": "Chart navigation should support repeats and road-map directives such as DC/DS/Coda/Fine.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "repeat-start|repeat-end|repeat-both|volta"],
+      ["MRS-Specification-RFC.mdx", "segno|coda|fine|dc|ds"]
+    ]
+  },
+  {
+    "id": "nashville_number_friendly_chart_projection",
+    "category": "chart_workflows",
+    "description": "Chart workflows should acknowledge Nashville-number or relative-harmony projections used in worship and session contexts.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "Nashville|scale-degree|relative harmony"]
+    ]
+  },
+  {
+    "id": "slash_chords_and_no_chord",
+    "category": "chart_workflows",
+    "description": "Chart harmony should explicitly cover slash chords and no-chord passages.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "slash chord|/|N\\.C\\.|no-chord|no chord"]
+    ]
+  },
+  {
+    "id": "source_provenance",
+    "category": "evidence_fusion",
+    "description": "The model should explicitly represent where a musical claim came from with first-class provenance fields, not only generic extensions.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", ":provenance"],
+      ["MRS-Specification-RFC.mdx", "source"]
+    ]
+  },
+  {
+    "id": "confidence_scores",
+    "category": "evidence_fusion",
+    "description": "The model should explicitly represent confidence for inferred musical claims with first-class confidence fields.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", ":confidence"]
+    ]
+  },
+  {
+    "id": "multi_source_conflicts_or_hypotheses",
+    "category": "evidence_fusion",
+    "description": "The model should explicitly represent conflicting evidence or alternate hypotheses for the same song facts.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "conflict|hypoth"],
+      ["MRS-Specification-RFC.mdx", ":alternatives|:hypotheses|:variants"]
+    ]
+  },
+  {
+    "id": "performed_vs_canonical_divergence",
+    "category": "evidence_fusion",
+    "description": "The docs should explicitly explain how canonical notation differs from performed or audio reality when they diverge, such as an extra performed repeat.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "performed repeat|performance reality|audio"],
+      ["MRS-Specification-RFC.mdx", "canonical"]
+    ]
+  },
+  {
+    "id": "audio_time_alignment",
+    "category": "evidence_fusion",
+    "description": "Evidence-fusion workflows should explicitly support aligning song facts to audio time in seconds with first-class audio span fields.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "audio"],
+      ["MRS-Specification-RFC.mdx", ":audio-start-sec|:time-start-sec"],
+      ["MRS-Specification-RFC.mdx", ":audio-end-sec|:time-end-sec"]
+    ]
+  },
+  {
+    "id": "lyric_sheet_variants",
+    "category": "evidence_fusion",
+    "description": "Multi-source song ingestion should explicitly cover lyric-sheet authority and alternate lyric variants across sources.",
+    "patterns": [
+      ["MRS-Specification-RFC.mdx", "lyric sheet|lyrics sheet"],
+      ["MRS-Specification-RFC.mdx", "alternate lyric|lyric variant|variant lyric"]
+    ]
+  }
+]

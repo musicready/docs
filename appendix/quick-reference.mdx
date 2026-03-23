@@ -26,7 +26,7 @@ Add `.` for dotted, `..` for double-dotted.
 | Property | Description | Computed By |
 |----------|-------------|-------------|
 | `:id` | Stable UUIDv7 identifier | Orchestrator |
-| `:at` | Absolute beat position | Orchestrator (derived) |
+| `:at` | Absolute beat position (derived, optional in storage) | Orchestrator |
 
 ### Measure Properties
 
@@ -56,6 +56,17 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `:stem` | up, down | Stem direction |
 | `:grace` | true/false | Grace note |
 
+## Draft-State Syntax
+
+| Feature | Purpose |
+|---------|---------|
+| `:validation-level` | Chooses `strict`, `permissive`, or `sketch` validation |
+| `placeholder` | Marks a region as intentionally incomplete |
+| `sketch-rhythm` | Captures rhythm before final pitch decisions |
+| `harmony-plan` | Captures chord intent before final voicing |
+| `resolve-placeholder` | Replaces a placeholder with concrete operations |
+| `refine-placeholder` | Adds detail without fully resolving a placeholder |
+
 ## Lane Bundles
 
 | Bundle | Lanes | Use Case |
@@ -64,6 +75,7 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `dynamics-pass` | expression | Add dynamics to existing music |
 | `notation-cleanup` | notes, technique | Fix notation details |
 | `full-compose` | structure, temporal, harmonyPlan, notes, expression, technique | Complete composition freedom |
+| `lyrics-pass` | lyrics | Lyric writing and alignment |
 
 ## Context View Types
 
@@ -76,7 +88,7 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `dynamics-profile` | Dynamics trajectory | Dynamic shaping |
 | `thematic-references` | Themes and motifs | Thematic development |
 
-## Working Set Scope Fields
+## Working Set Fields
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -84,8 +96,10 @@ Agents provide position relative to measure; orchestrator computes absolute posi
 | `:instruments` | Yes | List of instrument IDs to include |
 | `:voices` | No | List of voice IDs (default: all) |
 | `:display-hint` | No | Human-readable measure numbers |
-| `:source-hash` | No | SHA-256 for conflict detection |
-| `:task-context` | No | Human-readable task description |
+| `:source-hash` | Yes | SHA-256 hash of source state (conflict detection) |
+| `:bundle` | No | Lane bundle granting permissions |
+| `:allowed-ops` | No | Explicit list of permitted operation types |
+| `:task` | No | Human-readable task description |
 | `:constraints` | No | Validation rules for agent output |
 
 ## Dynamics
